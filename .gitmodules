@@ -1,0 +1,24 @@
+[submodule "nvpro_core2"]
+	path = nvpro_core2
+	url = https://github.com/nvpro-samples/nvpro_core2.git
+	branch = main
+[submodule "external/tinyxml2"]
+	path = external/tinyxml2
+	url = https://github.com/leethomason/tinyxml2.git
+	branch = master
+[submodule "external/cereal"]
+	path = external/cereal
+	url = https://github.com/USCiLab/cereal.git
+	branch = master
+[submodule "external/eigen"]
+	path = external/eigen
+	url = https://gitlab.com/libeigen/eigen.git
+	branch = 5.0
+[submodule "external/LASzip"]
+	path = external/LASzip
+	url = https://github.com/LASzip/LASzip.git
+	branch = 3.2.2-release-branch
+[submodule "external/miniaudio"]
+	path = external/miniaudio
+	url = https://github.com/mackron/miniaudio.git
+	branch = master

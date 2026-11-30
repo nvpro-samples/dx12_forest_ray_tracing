@@ -1,0 +1,67 @@
+# -----------------------------------------------------------------------------
+# Build / IDE artifacts
+# -----------------------------------------------------------------------------
+/build/
+/build-*/
+/_build*/
+/_autogen/
+/_install/
+/out/
+/.vs/
+/.vscode/launch.json
+/.vscode/tasks.json
+/_bin/
+/crash_dumps/
+/external/bin_x64/
+/external/dlss_sdk/
+/downloads/
+/_downloaded_resources/
+__pycache__/
+*.swp
+*.swo
+*~
+
+# -----------------------------------------------------------------------------
+# Compiled shader artifacts
+# -----------------------------------------------------------------------------
+*.dxil
+
+# -----------------------------------------------------------------------------
+# Local capture output.  The sample recordings shipped with the repository
+# are tracked explicitly; everything else recorded here stays local.
+# -----------------------------------------------------------------------------
+/recordings/*
+!/recordings/over_treetops.rec
+!/recordings/through_trees_fast.rec
+!/recordings/zoom_out.rec
+
+# -----------------------------------------------------------------------------
+# Run output written to the working directory: playback statistics and PNG
+# dumps, screenshots, HDR images, videos, logs and diagnostic dumps.
+# -----------------------------------------------------------------------------
+/stats.csv
+/img_*.png
+/forest_*.png
+/forest_*.mp4
+/forest_hdr_*.hdr
+/log_*.txt
+/stamp_raw*.bin
+/*.pgm
+/*.ppm
+# Caches written to the working directory when the config sets no cachePath.
+/cache/
+/*_cache_*.bin
+
+# -----------------------------------------------------------------------------
+# Third-party scene content is distributed separately and must not be
+# committed here; see README.md.
+# -----------------------------------------------------------------------------
+/assets/
+
+# -----------------------------------------------------------------------------
+# OS junk
+# -----------------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

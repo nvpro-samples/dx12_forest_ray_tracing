@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+@PACKAGE_INIT@
+
+# ----------------------------------------------------------------------------
+# ommlod — package config for find_package(ommlod CONFIG)
+#
+# Imports the `ommlod::ommlod` static library + a record of where the
+# shader sources were installed so consumers can wire up their own shader
+# compiler search paths without guessing.
+# ----------------------------------------------------------------------------
+
+include("${CMAKE_CURRENT_LIST_DIR}/ommlodTargets.cmake")
+
+# Where the bake shaders (ommlod_omm_bake.slang + ommlod_omm_utils.slang for
+# Vulkan, ommlod_omm_bake.hlsl + ommlod_omm_utils.hlsli for Direct3D 12) live
+# in the install tree, when installed. Consumers add this to their runtime
+# shader compiler's search paths (e.g. nvslang::SlangCompiler in nvpro_core2,
+# or dxc -I); without it the bake shader fails to resolve its utility module.
+if(@OMMLOD_HAS_SHADERS@)
+    set_and_check(ommlod_SHADER_DIR "@PACKAGE_OMMLOD_INSTALL_SHADERDIR@")
+endif()
+# Same story for the public headers: the shaders `#include
+# "ommlod_gpu_types.h"` from this directory at runtime, even though host C++
+# already gets it via the imported target's INCLUDES property. The two paths
+# are not necessarily the same when the consumer relocates headers.
+set_and_check(ommlod_INCLUDE_DIR "@PACKAGE_OMMLOD_INSTALL_INCLUDEDIR@")
+
+check_required_components(ommlod)
